@@ -14,13 +14,16 @@ const EXAMS = {
   "/quizzes/exams/math4-place-value-10000.webp": { unlock: "2026-10-03" },
   "/quizzes/exams/math6-fraction-quotient-v1.webp": { unlock: "2026-10-03" },
   "/quizzes/exams/math6-fraction-quotient-v2.webp": { unlock: "2026-10-03" },
+  // الامتحانات الفصلية: كود دخول خاص ولا تُفتح تلقائيًا (بدون unlock).
+  "/quizzes/exams/math4-midterm-sem1-2026.pdf": { code: "12344321" },
+  "/quizzes/exams/math6-midterm-sem1-2026.pdf": { code: "12344321" },
 };
 
 export const config = {
   matcher: ["/quizzes/exams/:path*"],
 };
 
-function lockPage(wrongCode) {
+function lockPage(wrongCode, autoUnlock) {
   return `<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
@@ -42,9 +45,9 @@ function lockPage(wrongCode) {
   <div class="box">
     <div class="ic">🔒</div>
     <h2>هذا الامتحان محمي</h2>
-    <p>أدخل كلمة السر لعرضه الآن، أو انتظر موعد الفتح التلقائي.</p>
+    <p>${autoUnlock ? "أدخل كلمة السر لعرضه الآن، أو انتظر موعد الفتح التلقائي." : "أدخل كود الدخول لعرض الامتحان."}</p>
     <form method="GET">
-      <input type="password" name="code" placeholder="كلمة السر" autofocus autocomplete="off">
+      <input type="password" name="code" placeholder="${autoUnlock ? "كلمة السر" : "كود الدخول"}" autofocus autocomplete="off">
       <button type="submit">دخول</button>
     </form>
     ${wrongCode ? '<p class="err">كلمة السر غير صحيحة، حاول مرة أخرى.</p>' : ""}
@@ -61,16 +64,16 @@ export default function middleware(request) {
   if (!entry) return;
 
   // تجاوزنا تاريخ الفتح التلقائي -> الملف عام، بدون كلمة سر.
-  if (Date.now() >= new Date(entry.unlock + "T00:00:00Z").getTime()) return;
+  if (entry.unlock && Date.now() >= new Date(entry.unlock + "T00:00:00Z").getTime()) return;
 
   const code = url.searchParams.get("code");
 
   // الكود صحيح -> يمرّ ويشوف الملف الحقيقي.
-  if (code === PASSWORD) return;
+  if (code === (entry.code || PASSWORD)) return;
 
   // ما في كود، أو الكود غلط -> نعرض صفحة طلب الكود، بدون أي كاش،
   // وبدون WWW-Authenticate حتى ما يحفظ المتصفح شي تلقائيًا.
-  return new Response(lockPage(code !== null && code !== ""), {
+  return new Response(lockPage(code !== null && code !== "", !!entry.unlock), {
     status: 401,
     headers: {
       "content-type": "text/html; charset=utf-8",
