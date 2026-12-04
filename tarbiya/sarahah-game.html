@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>عجلة الصراحة | موقع الأستاذة دانية أبو مخ</title>
+<meta name="description" content="فعالية صراحة لحصة المهارات الحياتية: عجلة حظ تختار طالبًا من السادس أ، ثم بطاقات أسئلة صراحة ممتعة وبطاقات خاصة.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%B4%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg1:#0d1130;--bg2:#251b5c;--gold:#ffc93c;--pink:#ff4fa3;--cyan:#33e1ff;--card:#ffffff;--ink:#1b1f3b;--f:"Cairo","Tajawal","Segoe UI",Tahoma,Arial,sans-serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%;font-family:var(--f);color:#fff;background:radial-gradient(1200px 700px at 80% -10%,#4a2b9a 0%,transparent 60%),radial-gradient(900px 600px at 0% 100%,#0b6b86 0%,transparent 55%),linear-gradient(160deg,var(--bg1),var(--bg2));background-attachment:fixed}
+body{padding:0 0 40px;overflow-x:hidden}
+button{font-family:inherit;cursor:pointer}
+.stars{position:fixed;inset:0;pointer-events:none;opacity:.5;background-image:radial-gradient(2px 2px at 20px 30px,#fff,transparent),radial-gradient(2px 2px at 140px 90px,#fff,transparent),radial-gradient(1.5px 1.5px at 240px 40px,#ffd,transparent),radial-gradient(1.5px 1.5px at 90px 170px,#fff,transparent);background-size:280px 220px}
+/* top bar */
+.bar{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 18px;background:rgba(13,17,48,.82);backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,255,255,.12)}
+.bar h1{margin:0;font-size:1.25rem;font-weight:900;white-space:nowrap}
+.bar h1 small{display:block;font-size:.72rem;font-weight:600;color:#bfc6ff}
+.bar .sp{flex:1}
+.ib{height:42px;min-width:42px;padding:0 14px;border-radius:14px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.1);color:#fff;font-weight:800;font-size:.95rem;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.ib:hover{background:rgba(255,255,255,.2)}
+.prog{font-weight:800;background:rgba(255,201,60,.16);color:var(--gold);border:1px solid rgba(255,201,60,.4);padding:8px 14px;border-radius:999px;font-size:.92rem}
+/* layout */
+.main{max-width:1180px;margin:0 auto;padding:22px 16px 10px;display:grid;grid-template-columns:minmax(300px,520px) 1fr;gap:26px;align-items:start}
+@media(max-width:900px){.main{grid-template-columns:1fr}}
+.panel{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:26px;padding:18px;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+/* wheel */
+.wheel-wrap{position:relative;width:100%;max-width:500px;margin:0 auto;aspect-ratio:1}
+#wheel{width:100%;height:100%;display:block;filter:drop-shadow(0 12px 28px rgba(0,0,0,.45))}
+.pointer{position:absolute;top:-6px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:20px solid transparent;border-right:20px solid transparent;border-top:42px solid var(--gold);filter:drop-shadow(0 4px 6px rgba(0,0,0,.5));z-index:5}
+.hub{position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);width:23%;aspect-ratio:1;border-radius:50%;border:none;background:radial-gradient(circle at 35% 30%,#ffe98a,#ffb300 70%);color:#4a2a00;font-weight:900;font-size:clamp(.9rem,2.6vw,1.35rem);box-shadow:0 0 0 6px #fff,0 10px 24px rgba(0,0,0,.45);z-index:6}
+.hub:disabled{filter:grayscale(.5);opacity:.75;cursor:not-allowed}
+.hub:not(:disabled):hover{transform:translate(-50%,-50%) scale(1.06)}
+.winner{margin-top:16px;min-height:84px;text-align:center}
+.winner .lbl{color:#bfc6ff;font-weight:700;font-size:.95rem}
+.winner .nm{font-size:clamp(1.8rem,5vw,2.7rem);font-weight:900;color:var(--gold);text-shadow:0 4px 18px rgba(255,201,60,.45);line-height:1.2}
+.pop{animation:pop .6s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{0%{transform:scale(.3);opacity:0}100%{transform:scale(1);opacity:1}}
+.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:12px}
+.chip{font-size:.78rem;font-weight:700;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:#dfe3ff}
+.chip.done{background:rgba(52,211,153,.2);border-color:rgba(52,211,153,.6);color:#a7f3d0}
+.chip.cur{background:var(--gold);color:#4a2a00;border-color:var(--gold)}
+.chip.done::before{content:"✓ "}
+/* card zone */
+.zone{min-height:520px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:16px}
+.zone h2{margin:0;font-size:1.6rem;font-weight:900}
+.zone p{margin:0;color:#cfd4ff;font-size:1.05rem;line-height:1.8;max-width:520px}
+.big-emoji{font-size:5rem;animation:float 3s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.fan{display:flex;gap:6px;justify-content:center;flex-wrap:nowrap;width:100%;padding:14px 0}
+.pcard{flex:1 1 0;min-width:0;max-width:124px;aspect-ratio:3/4.3;border:none;background:none;padding:0;perspective:900px;transition:transform .25s}
+.pcard:nth-child(1){transform:rotate(-8deg) translateY(8px)}.pcard:nth-child(2){transform:rotate(-4deg)}.pcard:nth-child(3){transform:rotate(0) translateY(-8px)}.pcard:nth-child(4){transform:rotate(4deg)}.pcard:nth-child(5){transform:rotate(8deg) translateY(8px)}
+.pcard:hover{transform:rotate(0) translateY(-18px) scale(1.06)!important}
+.pcard.out{opacity:0;transform:scale(.6)!important;pointer-events:none;transition:all .4s}
+.pcard .in{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .65s}
+.pcard.flipped .in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:16px;backface-visibility:hidden;display:flex;align-items:center;justify-content:center;font-size:clamp(1.6rem,4vw,2.8rem);box-shadow:0 10px 26px rgba(0,0,0,.45);border:3px solid #fff}
+.face.back{background:repeating-linear-gradient(45deg,#7c3aed 0 10px,#6d28d9 10px 20px);color:#fff;font-weight:900}
+.face.back::after{content:"❓";font-size:2.6rem;text-shadow:0 3px 8px rgba(0,0,0,.4)}
+.face.front{transform:rotateY(180deg);background:var(--cc,#fff)}
+.qbox{width:100%;background:#fff;color:var(--ink);border-radius:26px;padding:26px 22px 22px;box-shadow:0 20px 50px rgba(0,0,0,.45);position:relative;border-top:10px solid var(--cc,#7c3aed)}
+.qchip{display:inline-flex;gap:6px;align-items:center;background:var(--cc,#7c3aed);color:#fff;font-weight:800;border-radius:999px;padding:5px 16px;font-size:.92rem}
+.qtext{font-size:clamp(1.45rem,3.4vw,2.2rem);font-weight:900;line-height:1.6;margin:16px 0 10px}
+.qnote{color:#5a5f86;font-weight:700;font-size:.98rem;margin:4px 0 10px}
+.qfor{font-weight:800;color:#5a5f86;font-size:.9rem}
+.acts{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:16px}
+.btn{border:none;border-radius:16px;padding:12px 22px;font-weight:900;font-size:1.05rem;color:#fff;box-shadow:0 5px 0 rgba(0,0,0,.28);transition:transform .08s}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 rgba(0,0,0,.28)}
+.btn.go{background:linear-gradient(180deg,#34d399,#059669)}
+.btn.sw{background:linear-gradient(180deg,#fbbf24,#d97706);color:#3a2300}
+.btn.pk{background:linear-gradient(180deg,#f472b6,#db2777)}
+.btn.bl{background:linear-gradient(180deg,#60a5fa,#2563eb)}
+.btn.gh{background:rgba(255,255,255,.14);box-shadow:none;border:2px solid rgba(255,255,255,.4)}
+.btn.dk{background:#e8eaf7;color:#3b3f6b;box-shadow:0 5px 0 #b9bde0}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.big{font-size:1.3rem;padding:15px 34px}
+.timer{display:inline-flex;align-items:center;justify-content:center;min-width:64px;height:48px;font-weight:900;font-size:1.5rem;color:#d97706}
+.timer.low{color:#dc2626;animation:blink .5s infinite alternate}
+@keyframes blink{to{opacity:.35}}
+.choices{display:grid;gap:10px;margin-top:12px}
+.choice{background:#f1f2fb;border:2px solid #d9dcf5;border-radius:16px;padding:14px 16px;text-align:right;font-size:1.1rem;font-weight:800;color:var(--ink);line-height:1.6}
+.choice:hover{border-color:var(--cc,#7c3aed);background:#fff}
+.react{display:flex;gap:8px;justify-content:center;margin-top:14px}
+.react button{width:52px;height:52px;border-radius:50%;border:2px solid rgba(0,0,0,.08);background:#f4f5ff;font-size:1.6rem;transition:transform .12s}
+.react button:hover{transform:scale(1.18) rotate(-6deg)}
+.fx{position:fixed;pointer-events:none;z-index:90;font-size:2rem;animation:rise 1.6s ease-out forwards}
+@keyframes rise{0%{opacity:1;transform:translateY(0) scale(.6)}100%{opacity:0;transform:translateY(-260px) scale(1.5) rotate(25deg)}}
+.conf{position:fixed;top:-20px;z-index:79;pointer-events:none;font-size:1.6rem;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+/* modal */
+.modal{position:fixed;inset:0;z-index:80;background:rgba(5,7,25,.75);display:none;align-items:center;justify-content:center;padding:16px;overflow:auto}
+.modal.on{display:flex}
+.sheet{background:#fff;color:var(--ink);border-radius:26px;max-width:560px;width:100%;padding:26px 24px;box-shadow:0 30px 80px rgba(0,0,0,.6);max-height:92vh;overflow:auto}
+.sheet h2{margin:0 0 6px;font-size:1.5rem;font-weight:900}
+.sheet .sub{color:#5a5f86;margin:0 0 14px;font-weight:600}
+.rules{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.rules li{display:flex;gap:12px;align-items:center;background:#f4f5ff;border-radius:14px;padding:10px 14px;font-weight:800;line-height:1.5}
+.rules .e{font-size:1.7rem}
+.sheet textarea{width:100%;min-height:240px;border:2px solid #d9dcf5;border-radius:14px;padding:12px;font-family:inherit;font-size:1rem;line-height:1.7;direction:rtl}
+.sheet label{display:flex;gap:10px;align-items:center;font-weight:800;margin:10px 0}
+.sheet input[type=checkbox]{width:20px;height:20px}
+.sheet .acts{margin-top:18px}
+.note{font-size:.85rem;color:#6a6f96;margin-top:6px}
+.center{text-align:center}
+</style>
+</head>
+<body>
+<div class="stars"></div>
+
+<div class="bar">
+  <a class="ib" href="index.html" title="العودة إلى تربية السادس أ">⟶ تربية السادس أ</a>
+  <h1>🎴 عجلة الصراحة <small>فعالية المهارات الحياتية — السادس أ</small></h1>
+  <div class="sp"></div>
+  <span class="prog" id="prog">شارك 0 من 0</span>
+  <button class="ib" id="rulesBtn" title="اتفاقية الصراحة">📜 الاتفاقية</button>
+  <button class="ib" id="setBtn" title="الأسماء والإعدادات">⚙ الأسماء</button>
+  <button class="ib" id="sndBtn" title="الصوت">🔊</button>
+</div>
+
+<div class="main">
+  <section class="panel" id="wheelPanel">
+    <div class="wheel-wrap">
+      <div class="pointer"></div>
+      <canvas id="wheel" width="900" height="900"></canvas>
+      <button class="hub" id="spinBtn">دوّر</button>
+    </div>
+    <div class="winner" id="winner"><div class="lbl">اضغط «دوّر» لنعرف من سيجاوب</div></div>
+    <div class="chips" id="chips"></div>
+  </section>
+
+  <section class="panel zone" id="zone"></section>
+</div>
+
+<!-- rules modal -->
+<div class="modal" id="rulesModal"><div class="sheet">
+  <h2>📜 اتفاقية الصراحة</h2>
+  <p class="sub">قبل أن نبدأ، نتفق على خمس قواعد تجعل اللعبة آمنة وممتعة للجميع:</p>
+  <ul class="rules">
+    <li><span class="e">👂</span> نسمع زميلنا حتى النهاية دون مقاطعة.</li>
+    <li><span class="e">🤝</span> لا نضحك على إجابة أحد ولا نسخر منها.</li>
+    <li><span class="e">🛡️</span> لكل واحد حقّ تبديل السؤال مرة واحدة إذا لم يرتح له.</li>
+    <li><span class="e">🔒</span> ما يُقال في الحصة يبقى في الحصة.</li>
+    <li><span class="e">💛</span> نشكر كل من يتجرّأ ويشاركنا شيئًا من نفسه.</li>
+  </ul>
+  <div class="acts"><button class="btn go big" id="rulesOk">موافقون ✓ لنبدأ!</button></div>
+</div></div>
+
+<!-- settings modal -->
+<div class="modal" id="setModal"><div class="sheet">
+  <h2>⚙ الأسماء والإعدادات</h2>
+  <p class="sub">اكتب اسم كل طالب في سطر. تبقى التعديلات في هذا الجهاز فقط.</p>
+  <textarea id="namesTa" spellcheck="false"></textarea>
+  <div class="note">إن تركتَ القائمة فارغة تعمل اللعبة بالبطاقات فقط، دون عجلة أسماء.</div>
+  <label><input type="checkbox" id="noRepeat"> عدم تكرار الاسم حتى يجاوب الجميع</label>
+  <div class="acts">
+    <button class="btn go" id="setSave">حفظ</button>
+    <button class="btn dk" id="setDefault">القائمة الأصلية</button>
+    <button class="btn dk" id="setReset">↺ بدء جولة جديدة</button>
+    <button class="btn gh" id="setClose" style="color:#3b3f6b;border-color:#c5c8ea">إغلاق</button>
+  </div>
+</div></div>
+
+<!-- end modal -->
+<div class="modal" id="endModal"><div class="sheet center">
+  <div style="font-size:4.5rem">🎉</div>
+  <h2>كل الصف شارك!</h2>
+  <p class="sub">شكرًا لكل واحد منكم على صراحته وشجاعته. صفّنا صار أقرب لبعضه اليوم 💛</p>
+  <div class="acts"><button class="btn go big" id="endAgain">جولة جديدة ↺</button><button class="btn dk" id="endClose">إغلاق</button></div>
+</div></div>
+
+<script>
+(function(){
+"use strict";
+/* ---------- بيانات ---------- */
+var DEFAULT_NAMES=["أمير عمر","أبي ابوفول","ألين ابومخ","أمير حجيرات","جنة علوش","جود بيادسة","سامر عمر","سوار كتانة","سيلين قعدان","عمرو مقالدة","كرم مصاروة","لارين ابومخ","ربيع مصاروة","محمد ابو صلاح","محمد شهاب","محمد فقرة","محمد مصاروة","محمد مصري","محمد مقالدة","محمود غرغور","يارا مصري","يوسف ابومخ","يوسف زايط"];
+var CATS={
+  dream:{t:"أحلام ومغامرات",e:"🌍",c:"#12b5a5"},
+  fun:{t:"مرح وهوايات",e:"🎮",c:"#f97316"},
+  me:{t:"عن شخصيتي",e:"🌟",c:"#8b5cf6"},
+  heart:{t:"صداقة ومشاعر",e:"💛",c:"#ec4899"},
+  school:{t:"مدرسة وعيلة",e:"🏫",c:"#3b82f6"},
+  all:{t:"للصف كله",e:"🙋",c:"#f59e0b"},
+  choice:{t:"جوكر الاختيار",e:"🎯",c:"#10b981"},
+  duo:{t:"مع زميل",e:"🤝",c:"#ef4444"}
+};
+var Q=[
+ ["dream","لو بتقدر تسافر لأي بلد، وين بتروح؟"],
+ ["dream","لو ربحت جائزة، شو بتتمنى تكون؟"],
+ ["dream","شو الشيء الجديد اللي نفسك تجربه؟"],
+ ["dream","بتحب المغامرات ولا الهدوء؟"],
+ ["dream","لو قدرت تحقق حلم واحد، شو بيكون؟"],
+ ["dream","لو صرت مخترع، شو بتخترع؟"],
+ ["dream","لو بتقدر تعيش يوم كامل بأي مهنة، شو بتختار؟"],
+ ["dream","لو عندك آلة زمن، لوين بتروح: للماضي ولا للمستقبل؟"],
+ ["dream","لو صار عندك قدرة خارقة ليوم واحد، شو بتكون؟"],
+ ["dream","لو رحت على جزيرة لحالك، شو 3 أشياء بتاخدهم معك؟"],
+ ["dream","وين بتتخيل حالك بعد 10 سنين؟"],
+ ["fun","شو اللعبة اللي بتحب تلعبها مع أصحابك؟"],
+ ["fun","شو أكثر إشي بخليك مبسوط؟"],
+ ["fun","شو أحلى أكلة عندك؟"],
+ ["fun","شو آخر إشي ضحّكك من قلبك؟"],
+ ["fun","لو بدك تعمل حفلة، شو بتكون فكرتها؟"],
+ ["fun","شو بتحب تعمل بوقت الفراغ؟"],
+ ["fun","شو أغرب أكلة جربتها؟"],
+ ["fun","أي حيوان بتتمنى يكون عندك بالبيت؟"],
+ ["fun","لو بدك تعلّم الصف لعبة، شو بتختار؟"],
+ ["fun","شو أحلى مكان بتحب تروح عليه بالعطلة؟"],
+ ["me","شو أكثر صفة بتميز شخصيتك؟"],
+ ["me","لو بدك تختار لقب لنفسك، شو بتختار؟"],
+ ["me","احكي لنا معلومة عنك يمكن أصحابك ما بعرفوها!"],
+ ["me","شو الإشي اللي بتتقنه وبتحب تعلّمه لغيرك؟"],
+ ["me","شو الإشي اللي بتفتخر فيه عن حالك؟"],
+ ["me","لو بدك توصف حالك بثلاث كلمات، شو بتكون؟"],
+ ["me","شو إشي كنت تخاف منه زمان وهلأ صرت ما تخاف منه؟"],
+ ["me","شو إشي بدك تتحسّن فيه هالسنة؟"],
+ ["me","شو الإشي اللي بتعمله وبضحّك الناس؟"],
+ ["heart","شو الشيء اللي بتتمنى أصحابك يعرفوه عنك؟"],
+ ["heart","شو الصفة اللي بتحبها بالصديق الحقيقي؟"],
+ ["heart","احكي عن موقف ساعدك فيه أحد أصحابك."],
+ ["heart","مين زميل بالصف بتحب تشكره على إشي عمله؟ ولشو؟"],
+ ["heart","شو بتعمل لما بتحس إنك زعلان؟"],
+ ["heart","شو الكلمة الحلوة اللي بتفرحك لما حدا بقولها إلك؟"],
+ ["heart","شو بتعمل لما بتشوف زميل قاعد لحاله بالفرصة؟"],
+ ["heart","شو أكثر إشي بتحبه بصفنا؟"],
+ ["school","شو أكثر ذكرى حلوة عندك بالمدرسة؟"],
+ ["school","شو أكثر إشي بتحب تعمله مع عيلتك؟"],
+ ["school","شو أحلى نشاط أو حصة مرّت علينا هالسنة؟"],
+ ["school","شو المادة اللي بتحبها أكثر؟ وليش؟"],
+ ["school","لو كنت المعلم ليوم واحد، شو أول إشي بتعمله؟"],
+ ["school","لو قدرت تغيّر إشي واحد بالمدرسة، شو بتغيّر؟"],
+ ["school","مين الشخص اللي بتتعلم منه أكثر إشي؟ وليش؟"],
+ ["school","شو أحلى عادة عندكم بالبيت؟"],
+ ["school","شو الإشي اللي بتحب تساعد فيه بالبيت؟"]
+].map(function(a){return {k:a[0],t:a[1]}});
+var SPECIAL=[
+ {k:"all",t:"اللي بحب المغامرات يقف، واللي بحب الهدوء يضل قاعد! وبعدين كل مجموعة تحكي ليش."},
+ {k:"all",t:"كل واحد يقول اسم أكلته المفضلة بكلمة وحدة، بسرعة ودون تكرار!"},
+ {k:"all",t:"صفّقوا مرة إذا بتحبوا الشتا، ومرتين إذا بتحبوا الصيف!"},
+ {k:"all",t:"ارفعوا إيدكم إذا إلكم أخ أو أخت أكبر منكم، وواحد منكم يحكي موقف حلو صار معه."},
+ {k:"all",t:"كل واحد يقول لزميله اللي جنبه شي حلو بيحبه فيه (بدون سخرية!)."},
+ {k:"choice",t:"جوكر الاختيار: اختر السؤال اللي بدك تجاوبه من هدول الثلاثة."},
+ {k:"choice",t:"جوكر الاختيار: اختر السؤال اللي بدك تجاوبه من هدول الثلاثة."},
+ {k:"duo",t:"بطاقة الصداقة: دوّر العجلة لتختار زميلًا يجاوب معك على السؤال."},
+ {k:"duo",t:"بطاقة الصداقة: دوّر العجلة لتختار زميلًا يجاوب معك على السؤال."},
+ {k:"duo",t:"بطاقة الصداقة: دوّر العجلة لتختار زميلًا يجاوب معك على السؤال."}
+];
+var COLS=["#ef4444","#f59e0b","#10b981","#3b82f6","#8b5cf6","#ec4899","#14b8a6","#f97316"];
+
+/* ---------- حالة ---------- */
+function ls(k,v){try{if(v===undefined){var r=localStorage.getItem(k);return r===null?null:JSON.parse(r)}localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
+function ss(k,v){try{if(v===undefined){var r=sessionStorage.getItem(k);return r===null?null:JSON.parse(r)}sessionStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
+var names=ls("sg6a_names");if(!Array.isArray(names))names=DEFAULT_NAMES.slice();
+var S={answered:new Set(ss("sg6a_done")||[]),cur:null,friend:null,phase:"idle",pool:[],fan:[],card:null,jokerUsed:false,spinning:false,rot:0,noRepeat:ls("sg6a_norepeat")!==false,sound:ls("sg6a_sound")!==false,timerId:null,wheelList:[],lastPtr:-1};
+S.answered.forEach(function(n){if(names.indexOf(n)<0)S.answered.delete(n)});
+function $(i){return document.getElementById(i)}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function hasNames(){return names.length>0}
+function activeList(){return S.noRepeat?names.filter(function(n){return !S.answered.has(n)}):names.slice()}
+
+/* ---------- صوت ---------- */
+var AC=null;
+function ac(){if(!S.sound)return null;try{if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume();return AC}catch(e){return null}}
+function tone(f,d,type,vol,when){var c=ac();if(!c)return;var o=c.createOscillator(),g=c.createGain();o.type=type||"sine";o.frequency.value=f;var t=c.currentTime+(when||0);g.gain.setValueAtTime(vol||.12,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+d+.02)}
+function noise(d,vol){var c=ac();if(!c)return;var n=Math.floor(c.sampleRate*d),b=c.createBuffer(1,n,c.sampleRate),a=b.getChannelData(0);for(var i=0;i<n;i++)a[i]=(Math.random()*2-1)*(1-i/n);var s=c.createBufferSource(),g=c.createGain();g.gain.value=vol||.15;s.buffer=b;s.connect(g);g.connect(c.destination);s.start()}
+var SND={tick:function(){tone(900,.05,"square",.05)},win:function(){[523,659,784,1047].forEach(function(f,i){tone(f,.3,"triangle",.14,i*.11)})},flip:function(){noise(.18,.12);tone(420,.12,"sine",.08)},clap:function(){noise(.12,.25);noise(.12,.2)},ding:function(){tone(1200,.5,"sine",.14)},pick:function(){tone(660,.1,"triangle",.12);tone(880,.16,"triangle",.12,.08)}};
+function snd(n){try{SND[n]()}catch(e){}}
+
+/* ---------- عجلة ---------- */
+var cv=$("wheel"),cx=cv.getContext("2d"),W=900;
+function colorFor(i,n){var k=i%COLS.length;if(i===n-1&&n>1&&k===0)k=3;return COLS[k]}
+function drawWheel(){
+  var list=S.wheelList,n=list.length,R=W/2-16,c=W/2;
+  cx.clearRect(0,0,W,W);
+  cx.save();cx.beginPath();cx.arc(c,c,R+10,0,Math.PI*2);cx.fillStyle="#fff";cx.fill();cx.restore();
+  if(n===0){cx.beginPath();cx.arc(c,c,R,0,Math.PI*2);cx.fillStyle="#3a3f7a";cx.fill();cx.fillStyle="#fff";cx.font="800 44px Cairo,Tahoma,sans-serif";cx.textAlign="center";cx.fillText("لا توجد أسماء",c,c-70);return}
+  var seg=Math.PI*2/n;
+  for(var i=0;i<n;i++){
+    var a0=S.rot+i*seg,a1=a0+seg;
+    cx.beginPath();cx.moveTo(c,c);cx.arc(c,c,R,a0,a1);cx.closePath();
+    cx.fillStyle=colorFor(i,n);cx.fill();cx.lineWidth=3;cx.strokeStyle="rgba(255,255,255,.9)";cx.stroke();
+    var mid=a0+seg/2;cx.save();cx.translate(c,c);cx.rotate(mid);
+    var fs=n>16?30:n>10?36:44,maxW=R-26-(W*.13);
+    cx.direction="rtl";cx.textBaseline="middle";cx.fillStyle="#fff";cx.shadowColor="rgba(0,0,0,.45)";cx.shadowBlur=5;
+    do{cx.font="800 "+fs+"px Cairo,Tahoma,Arial,sans-serif";fs-=2}while(cx.measureText(list[i]).width>maxW&&fs>14);
+    var flip=Math.cos(mid)<0;
+    if(!flip){cx.textAlign="right";cx.fillText(list[i],R-24,0)}else{cx.rotate(Math.PI);cx.textAlign="left";cx.fillText(list[i],-(R-24),0)}
+    cx.restore();
+  }
+  // دبابيس على الحافة
+  for(var j=0;j<n;j++){var ang=S.rot+j*seg;cx.beginPath();cx.arc(c+Math.cos(ang)*(R+1),c+Math.sin(ang)*(R+1),7,0,Math.PI*2);cx.fillStyle="#ffc93c";cx.fill()}
+}
+function ptrIndex(n){var seg=Math.PI*2/n;var v=Math.floor((-Math.PI/2-S.rot)/seg);return ((v%n)+n)%n}
+function spinOn(list,cb){
+  if(S.spinning||!list.length)return;
+  S.wheelList=list.slice();S.spinning=true;
+  var n=list.length,seg=Math.PI*2/n,w=Math.floor(Math.random()*n);
+  var jit=(Math.random()*.7-.35)*seg,target=-Math.PI/2-(w+.5)*seg+jit;
+  var from=S.rot%(Math.PI*2),turns=5+Math.floor(Math.random()*3),end=target;
+  while(end<from+turns*Math.PI*2)end+=Math.PI*2;
+  var dur=4800+Math.random()*1200,t0=performance.now(),finished=false;
+  S.rot=from;S.lastPtr=ptrIndex(n);
+  function finish(){if(finished)return;finished=true;S.rot=end;S.spinning=false;drawWheel();snd("win");cb(list[w])}
+  function step(now){
+    if(finished)return;
+    var t=Math.min(1,(now-t0)/dur),e=1-Math.pow(1-t,4);
+    S.rot=from+(end-from)*e;drawWheel();
+    var p=ptrIndex(n);if(p!==S.lastPtr){S.lastPtr=p;snd("tick")}
+    if(t<1)requestAnimationFrame(step);else finish();
+  }
+  requestAnimationFrame(step);
+  setTimeout(finish,dur+400); // ضمان الإنهاء إن توقفت الرسوم (تبويب خلفي)
+}
+
+/* ---------- رسم الواجهة ---------- */
+function renderChips(){
+  var h="";names.forEach(function(n){var cl="chip"+(S.answered.has(n)?" done":"")+((n===S.cur||n===S.friend)?" cur":"");h+='<span class="'+cl+'">'+esc(n)+"</span>"});
+  $("chips").innerHTML=h;
+  $("prog").textContent="شارك "+S.answered.size+" من "+names.length;
+}
+function setWinner(label,name){
+  $("winner").innerHTML='<div class="lbl">'+label+'</div><div class="nm pop">'+esc(name)+"</div>";
+}
+function refreshWheel(){
+  S.wheelList=activeList();drawWheel();
+  var panel=$("wheelPanel");panel.style.display=hasNames()?"":"none";
+  document.querySelector(".main").style.gridTemplateColumns=hasNames()?"":"1fr";
+  $("spinBtn").disabled=(S.phase!=="idle"||!S.wheelList.length||S.spinning);
+  renderChips();
+}
+var zone=$("zone");
+function showIdle(){
+  S.phase="idle";S.cur=null;S.friend=null;S.card=null;clearTimer();
+  if(!hasNames()){showFan();return}
+  zone.innerHTML='<div class="big-emoji">🎡</div><h2>من سيجاوب هذه المرة؟</h2><p>دوّر العجلة لنعرف صاحب الدور. بعدها يختار بطاقة من البطاقات الخمس ويكشف سؤاله.</p>';
+  setWinner("اضغط «دوّر» لنعرف من سيجاوب","؟");
+  refreshWheel();
+}
+function drawFive(){
+  if(S.pool.length<5){S.pool=shuffle(S.pool.concat(buildDeck(S.pool)))}
+  var out=[];for(var i=0;i<5;i++){out.push(S.pool.splice(Math.floor(Math.random()*S.pool.length),1)[0])}
+  return out;
+}
+function buildDeck(exclude){
+  var all=Q.concat(SPECIAL);
+  return all.filter(function(c){return exclude.indexOf(c)<0&&S.fan.indexOf(c)<0&&c!==S.card});
+}
+function showFan(){
+  S.phase="pick";S.jokerUsed=false;S.fan=drawFive();
+  var who=S.cur?'<h2>'+esc(S.cur)+"، اختر بطاقتك!</h2>":"<h2>اختر بطاقة</h2>";
+  zone.innerHTML=who+'<p>اضغط على بطاقة لتنقلب وتكشف سؤالك.</p><div class="fan" id="fan"></div>';
+  var fan=$("fan");
+  S.fan.forEach(function(c,i){
+    var m=CATS[c.k],b=document.createElement("button");b.className="pcard";b.setAttribute("aria-label","بطاقة "+(i+1));
+    b.innerHTML='<div class="in"><div class="face back"></div><div class="face front" style="--cc:'+m.c+'">'+m.e+"</div></div>";
+    b.onclick=function(){pickCard(i,b)};fan.appendChild(b);
+  });
+  refreshWheel();
+}
+function pickCard(i,btn){
+  if(S.phase!=="pick")return;S.phase="flip";snd("flip");
+  var cards=document.querySelectorAll("#fan .pcard");
+  cards.forEach(function(c,j){if(j!==i)c.classList.add("out")});
+  btn.classList.add("flipped");
+  var chosen=S.fan[i];
+  S.fan.forEach(function(c,j){if(j!==i)S.pool.push(c)});
+  S.card=chosen;
+  setTimeout(function(){showCard(chosen)},800);
+}
+function reveal(){snd("pick")}
+function showCard(c){
+  S.phase="card";reveal();
+  var m=CATS[c.k];
+  if(c.k==="choice"){return showChoice(c)}
+  var q=c;
+  if(c.k==="duo"){q={k:"duo",t:randomQuestion().t,base:c.t};S.card=q}
+  S.friend=null;
+  var h='<div class="qbox" style="--cc:'+m.c+'"><span class="qchip">'+m.e+" "+m.t+"</span>";
+  if(c.k==="duo"){h+='<div class="qnote">'+esc(c.t)+'</div>'}
+  h+='<div class="qtext">'+esc(q.t)+'</div>';
+  if(S.cur&&c.k!=="all")h+='<div class="qfor" id="qfor">الدور لـ: '+esc(S.cur)+"</div>";
+  h+='<div class="acts" id="acts"></div><div id="tm"></div>'+reactHtml()+"</div>";
+  zone.innerHTML=h;
+  buildActs(c.k);
+  renderChips();
+}
+function randomQuestion(){
+  var qs=Q.filter(function(x){return S.pool.indexOf(x)>=0});
+  var pickFrom=qs.length?qs:Q;
+  var q=pickFrom[Math.floor(Math.random()*pickFrom.length)];
+  var ix=S.pool.indexOf(q);if(ix>=0)S.pool.splice(ix,1);
+  return q;
+}
+function buildActs(kind){
+  var a=$("acts");a.innerHTML="";
+  function add(cls,txt,fn,id){var b=document.createElement("button");b.className="btn "+cls;b.textContent=txt;if(id)b.id=id;b.onclick=fn;a.appendChild(b);return b}
+  if(kind==="all"){
+    add("go big","تمّ ✓ بطاقة جديدة",function(){S.phase="idle";showFan()});
+  }else{
+    add("go big","✓ جاوب",function(){finishTurn()});
+    if(hasNames()&&kind!=="duo")add("pk","🤝 مع زميل",function(){startDuo()});
+    if(kind==="duo"){var d=add("pk","🎡 دوّر لاختيار زميل",function(){startDuo()},"duoBtn");}
+    add("sw","🃏 بدّل السؤال"+(S.jokerUsed?" (استُخدم)":""),function(){swapQuestion()},"swapBtn").disabled=S.jokerUsed;
+    add("bl","⏱ فكّر 20 ثانية",function(){startTimer(20)},"timerBtn");
+  }
+}
+function reactHtml(){return '<div class="react"><button data-e="👏" title="تصفيق">👏</button><button data-e="💛" title="شكرًا">💛</button><button data-e="😂" title="ضحكة">😂</button><button data-e="🔥" title="رائع">🔥</button><button data-e="🌟" title="نجمة">🌟</button></div>'}
+zone.addEventListener("click",function(e){var b=e.target.closest(".react button");if(b)burst(b.getAttribute("data-e"),b)});
+function burst(emoji,el){
+  if(emoji==="👏")snd("clap");else snd("pick");
+  var r=el.getBoundingClientRect();
+  for(var i=0;i<7;i++){(function(i){var s=document.createElement("span");s.className="fx";s.textContent=emoji;s.style.left=(r.left+r.width/2+(Math.random()*120-60))+"px";s.style.top=(r.top-10)+"px";s.style.animationDelay=(i*70)+"ms";s.style.fontSize=(1.4+Math.random()*1.3)+"rem";document.body.appendChild(s);setTimeout(function(){s.remove()},1900)})(i)}
+}
+function confetti(n){
+  var em=["🎉","✨","🎊","⭐","💛","🌟"];
+  for(var i=0;i<(n||36);i++){(function(){var s=document.createElement("span");s.className="conf";s.textContent=em[Math.floor(Math.random()*em.length)];s.style.left=Math.random()*100+"vw";s.style.animationDuration=(2.2+Math.random()*2.4)+"s";s.style.animationDelay=(Math.random()*.8)+"s";document.body.appendChild(s);setTimeout(function(){s.remove()},5500)})()}
+}
+function swapQuestion(){
+  if(S.jokerUsed||!S.card||S.card.k==="all"||S.card.k==="choice")return;
+  S.jokerUsed=true;S.pool.push(S.card.base?null:S.card);S.pool=S.pool.filter(Boolean);
+  var nq=randomQuestion();S.card=S.card.k==="duo"?{k:"duo",t:nq.t,base:S.card.base}:nq;
+  snd("flip");
+  var m=CATS[S.card.k==="duo"?"duo":nq.k];
+  zone.querySelector(".qtext").textContent=S.card.t;
+  if(S.card.k!=="duo"){var qb=zone.querySelector(".qbox");qb.style.setProperty("--cc",m.c);zone.querySelector(".qchip").textContent=m.e+" "+m.t}
+  $("swapBtn").disabled=true;$("swapBtn").textContent="🃏 بدّل السؤال (استُخدم)";
+}
+function showChoice(c){
+  var m=CATS.choice,three=[];
+  for(var i=0;i<3;i++)three.push(randomQuestion());
+  var h='<div class="qbox" style="--cc:'+m.c+'"><span class="qchip">'+m.e+" "+m.t+'</span><div class="qtext" style="font-size:1.5rem">'+esc(c.t)+'</div><div class="choices" id="chs"></div>'+reactHtml()+"</div>";
+  zone.innerHTML=h;
+  three.forEach(function(q){
+    var b=document.createElement("button");b.className="choice";b.style.setProperty("--cc",CATS[q.k].c);b.innerHTML="<small style='color:"+CATS[q.k].c+"'>"+CATS[q.k].e+" "+CATS[q.k].t+"</small><br>"+esc(q.t);
+    b.onclick=function(){three.forEach(function(x){if(x!==q)S.pool.push(x)});snd("pick");S.card=q;showCard(q)};
+    $("chs").appendChild(b);
+  });
+}
+/* مؤقت */
+function clearTimer(){if(S.timerId){clearInterval(S.timerId);S.timerId=null}}
+function startTimer(sec){
+  clearTimer();var left=sec,tm=$("tm");if(!tm)return;
+  tm.innerHTML='<div class="timer" id="tmv">'+left+"</div>";
+  S.timerId=setInterval(function(){left--;var v=$("tmv");if(!v){clearTimer();return}v.textContent=left;if(left<=5)v.classList.add("low");if(left<=0){clearTimer();v.textContent="⏰ انتهى الوقت";snd("ding")}},1000);
+}
+/* زميل */
+function startDuo(){
+  if(S.spinning)return;
+  var list=names.filter(function(n){return n!==S.cur});
+  if(!list.length)return;
+  clearTimer();
+  var b=$("duoBtn");if(b)b.disabled=true;
+  spinOn(list,function(n){
+    S.friend=n;setWinner("زميلك في هذه البطاقة","");$("winner").innerHTML='<div class="lbl">زميلك في هذه البطاقة</div><div class="nm pop">'+esc(n)+"</div>";
+    var qf=$("qfor");var txt="الدور لـ: "+esc(S.cur||"")+" + "+esc(n);if(qf)qf.innerHTML=txt;else{var qt=zone.querySelector(".qtext");if(qt){var d=document.createElement("div");d.className="qfor";d.id="qfor";d.innerHTML=txt;qt.after(d)}}
+    var pk=document.querySelector("#acts .btn.pk");if(pk)pk.style.display="none";
+    renderChips();confetti(14);
+  });
+  // أثناء دوران عجلة الزميل تُستخدم نفس العجلة بقائمة مؤقتة
+}
+function finishTurn(){
+  clearTimer();
+  if(S.cur)S.answered.add(S.cur);if(S.friend)S.answered.add(S.friend);
+  ss("sg6a_done",Array.from(S.answered));
+  S.card=null;
+  confetti(18);snd("win");
+  var left=names.filter(function(n){return !S.answered.has(n)});
+  if(hasNames()&&!left.length){S.cur=null;S.friend=null;renderChips();refreshWheel();$("endModal").classList.add("on");confetti(60);return}
+  if(!hasNames()){showFan();return}
+  showIdle();
+}
+/* عجلة الدور الرئيسية */
+$("spinBtn").onclick=function(){
+  if(S.phase!=="idle"||S.spinning)return;
+  var list=activeList();if(!list.length)return;
+  $("spinBtn").disabled=true;
+  zone.innerHTML='<div class="big-emoji">🎡</div><h2>العجلة تدور...</h2><p>من سيكون صاحب الدور؟</p>';
+  setWinner("العجلة تدور...","…");
+  spinOn(list,function(n){
+    S.cur=n;setWinner("الدور لـ",n);renderChips();confetti(22);
+    setTimeout(function(){showFan()},1100);
+  });
+};
+/* اتفاقية / إعدادات / صوت */
+function openRules(){$("rulesModal").classList.add("on")}
+$("rulesBtn").onclick=openRules;
+$("rulesOk").onclick=function(){$("rulesModal").classList.remove("on");ss("sg6a_rules",1);ac()};
+$("sndBtn").onclick=function(){S.sound=!S.sound;ls("sg6a_sound",S.sound);$("sndBtn").textContent=S.sound?"🔊":"🔇"};
+$("sndBtn").textContent=S.sound?"🔊":"🔇";
+$("setBtn").onclick=function(){$("namesTa").value=names.join("\n");$("noRepeat").checked=S.noRepeat;$("setModal").classList.add("on")};
+$("setClose").onclick=function(){$("setModal").classList.remove("on")};
+$("setSave").onclick=function(){
+  var arr=$("namesTa").value.split(/\n/).map(function(s){return s.trim()}).filter(Boolean);
+  var seen={};arr=arr.filter(function(s){if(seen[s])return false;seen[s]=1;return true});
+  names=arr;ls("sg6a_names",names);S.noRepeat=$("noRepeat").checked;ls("sg6a_norepeat",S.noRepeat);
+  S.answered.forEach(function(n){if(names.indexOf(n)<0)S.answered.delete(n)});ss("sg6a_done",Array.from(S.answered));
+  $("setModal").classList.remove("on");showIdle();
+};
+$("setDefault").onclick=function(){$("namesTa").value=DEFAULT_NAMES.join("\n")};
+function resetRound(){S.answered=new Set();ss("sg6a_done",[]);S.pool=shuffle(Q.concat(SPECIAL));S.cur=null;S.friend=null;showIdle()}
+$("setReset").onclick=function(){$("setModal").classList.remove("on");resetRound()};
+$("endAgain").onclick=function(){$("endModal").classList.remove("on");resetRound()};
+$("endClose").onclick=function(){$("endModal").classList.remove("on")};
+[].forEach.call(document.querySelectorAll(".modal"),function(m){m.addEventListener("click",function(e){if(e.target===m&&m.id!=="rulesModal")m.classList.remove("on")})});
+
+/* ---------- بدء ---------- */
+S.pool=shuffle(Q.concat(SPECIAL));
+showIdle();
+if(!ss("sg6a_rules"))openRules();
+if(location.hash==="#debug")window.__S=function(){return {S:S,names:names,Q:Q,SPECIAL:SPECIAL}};
+})();
+</script>
+</body>
+</html>
