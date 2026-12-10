@@ -16,7 +16,15 @@
   .info-card .val span{display:block;font-weight:700;color:var(--ink-soft);font-size:.92rem}
   .dl-stack{max-width:620px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
   .lesson-chip{display:inline-block;background:var(--navy-950);color:var(--gold);font-weight:800;padding:8px 22px;border-radius:999px;margin-bottom:22px}
-  @media(max-width:860px){.info-grid{grid-template-columns:1fr}}
+  .deck-banner{display:flex;align-items:center;gap:22px;max-width:820px;margin:0 auto 26px;padding:26px 30px;border-radius:var(--radius);background:linear-gradient(135deg,#14281d,#1f3a2a 55%,#7e4a3e);color:#fff;text-decoration:none;box-shadow:0 18px 40px rgba(20,40,29,.35);border:2px solid rgba(232,169,64,.55);transition:transform .2s ease,box-shadow .2s ease}
+  .deck-banner:hover{transform:translateY(-3px);box-shadow:0 24px 50px rgba(20,40,29,.45)}
+  .deck-ic{width:74px;height:74px;flex-shrink:0;border-radius:20px;background:rgba(232,169,64,.18);display:flex;align-items:center;justify-content:center;font-size:2.2rem}
+  .deck-text{flex:1}
+  .deck-tag{display:inline-block;background:#e8a940;color:#14281d;font-weight:800;font-size:.78rem;padding:3px 14px;border-radius:999px;margin-bottom:8px}
+  .deck-text h3{font-size:1.3rem;line-height:1.5;color:#fff}
+  .deck-text p{color:#efe3c8;font-size:.92rem;margin-top:4px}
+  .deck-go{flex-shrink:0;background:#e8a940;color:#14281d;font-weight:900;padding:12px 22px;border-radius:999px;white-space:nowrap}
+  @media(max-width:860px){.info-grid{grid-template-columns:1fr}.deck-banner{flex-direction:column;text-align:center}.deck-go{align-self:stretch;text-align:center}}
 </style>
 </head>
 <body>
@@ -47,6 +55,10 @@
       <span>⏱️ 90 دقيقة (حصتان)</span>
       <span>🧭 الأحد 13.12.26</span>
     </div>
+    <div class="hero-actions">
+      <a href="https://claude.ai/artifact/NxmzY5oEYGkoYH7f92tQx9" target="_blank" rel="noopener noreferrer" class="btn btn-gold">🖥️ افتح عارضة الدرس</a>
+      <a href="#materials" class="btn btn-outline">📥 مواد الطباعة</a>
+    </div>
   </div>
 </section>
 
@@ -60,19 +72,23 @@
   </div>
 </section>
 
-<section class="section section-alt">
+<section class="section section-alt" id="materials">
   <div class="container">
     <div class="section-head">
       <span class="eyebrow">مواد الدرس</span>
       <h2>العارضة والملفات</h2>
       <p>العارضة للعرض في الصف، وملف المواد للطباعة قبل الحصة.</p>
     </div>
+    <a class="deck-banner" href="https://claude.ai/artifact/NxmzY5oEYGkoYH7f92tQx9" target="_blank" rel="noopener noreferrer">
+      <div class="deck-ic">🖥️</div>
+      <div class="deck-text">
+        <span class="deck-tag">عارضة الدرس</span>
+        <h3>تائهون في الحرش — القائد وقت الأزمة</h3>
+        <p>20 شريحة للحصتين، مع مؤقّتات وكشف للأدوار السرّية وملاحظات للمعلمة.</p>
+      </div>
+      <span class="deck-go">افتح العارضة ⟵</span>
+    </a>
     <div class="dl-stack">
-      <a class="resource-link" href="https://claude.ai/artifact/NxmzY5oEYGkoYH7f92tQx9" target="_blank" rel="noopener noreferrer">
-        <div class="ic">🖥️</div>
-        <div><h4>عارضة الدرس «تائهون في الحرش»</h4><p>20 شريحة للحصتين، مع ملاحظات للمعلمة</p></div>
-        <span class="go">فتح ⟵</span>
-      </a>
       <a class="download-card" href="files/lost-in-forest.pdf" download="مواد درس القائد وقت الأزمة - السادس.pdf">
         <div class="ic">🖨️</div>
         <div><h4>تحميل المواد للطباعة (PDF)</h4><p>9 صفحات: السيناريو، أوراق الترتيب، الأدوار السرّية، ترتيب الخبراء، بطاقات المشاكل، سلّم القرار وتذاكر الخروج</p></div>
